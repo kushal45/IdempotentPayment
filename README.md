@@ -25,7 +25,9 @@ A simple NestJS-based payment system that handles idempotent transactions with D
 ├── scripts/
 │   └── setup-dynamodb.js  # DynamoDB table creation
 ├── test/
-│   └── api-test.sh        # API testing script
+│   └── api-test.sh
+│   └── race-condition-improved.sh
+│   └── debug-test.sh
 └── docker-compose.yml     # Local DynamoDB setup
 ```
 
