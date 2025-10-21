@@ -123,12 +123,12 @@ GET /payment/health
 
 ## Key Features Implemented
 
-### Task 1: Balance Retrieval ✅
+### Task 1: Balance Retrieval 
 - Retrieves current balance for a specified user from DynamoDB
 - Returns 0 for non-existent users
 - Proper error handling
 
-### Task 2: Idempotent Transactions ✅
+### Task 2: Idempotent Transactions
 - **Idempotency**: Uses idempotent keys to prevent duplicate transactions
 - **Race Conditions**: Implements optimistic locking with version numbers
 - **Balance Validation**: Prevents negative balances
