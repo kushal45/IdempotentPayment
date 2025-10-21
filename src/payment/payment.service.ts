@@ -139,6 +139,7 @@ export class PaymentService {
         };
       } catch (error) {
         if (error instanceof ConditionalCheckFailedException && retries < maxRetries - 1) {
+          console.log("retrying transaction due to optimistic lock failure");
           retries++;
           // Add exponential backoff
           await new Promise(resolve => setTimeout(resolve, Math.pow(2, retries) * 100));
@@ -244,9 +245,6 @@ export class PaymentService {
 
       return newBalance;
     } catch (error) {
-      if (error instanceof ConditionalCheckFailedException) {
-        throw new ConflictException('Race condition detected, please retry');
-      }
       throw error;
     }
   }
